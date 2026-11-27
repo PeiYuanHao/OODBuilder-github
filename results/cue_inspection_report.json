@@ -1,0 +1,229 @@
+{
+  "color_fmnist": {
+    "n_samples": 10000,
+    "image_shape": [
+      28,
+      28,
+      3
+    ],
+    "scans": [
+      {
+        "tool": "scan_color_cue",
+        "cue_type": "color",
+        "detected": true,
+        "alignment": 0.9514,
+        "cramers_v": 0.9393,
+        "num_cue_states": 5,
+        "mean_bg_chroma": 158.8,
+        "expected_map": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 0,
+          "6": 1,
+          "7": 2,
+          "8": 3,
+          "9": 4
+        },
+        "duration_s": 0.0276
+      },
+      {
+        "tool": "scan_border_cue",
+        "cue_type": "border_frame",
+        "detected": false,
+        "alignment": 0.0,
+        "cramers_v": 0.0,
+        "ring_std": 38.14,
+        "ring_vs_inner_dist": 35.99,
+        "expected_map": {},
+        "duration_s": 0.0237,
+        "note": "No sharp outer border-frame discontinuity detected."
+      },
+      {
+        "tool": "scan_bg_texture_cue",
+        "cue_type": "bg_texture",
+        "detected": false,
+        "alignment": 0.0,
+        "cramers_v": 0.0,
+        "bg_chroma": 122.46,
+        "bg_spatial_std": 40.45,
+        "expected_map": {},
+        "duration_s": 0.0807,
+        "note": "Background is either chromatic or spatially smooth (no texture shortcut)."
+      }
+    ],
+    "dominant_cue": "color",
+    "dominant_cramers_v": 0.9393,
+    "dominant_alignment": 0.9514
+  },
+  "frame_cifar100": {
+    "n_samples": 8000,
+    "image_shape": [
+      32,
+      32,
+      3
+    ],
+    "scans": [
+      {
+        "tool": "scan_color_cue",
+        "cue_type": "color",
+        "detected": false,
+        "alignment": 0.0,
+        "cramers_v": 0.0,
+        "mean_bg_chroma": 198.73,
+        "interior_border_gap": 89.5,
+        "expected_map": {},
+        "duration_s": 0.0247,
+        "note": "No uniform global color background shortcut detected."
+      },
+      {
+        "tool": "scan_border_cue",
+        "cue_type": "border_frame",
+        "detected": true,
+        "alignment": 0.9494,
+        "cramers_v": 0.9325,
+        "num_cue_states": 4,
+        "frame_width": 3,
+        "ring_std": 0.0,
+        "ring_vs_inner_dist": 162.16,
+        "expected_map": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3
+        },
+        "duration_s": 0.025
+      },
+      {
+        "tool": "scan_bg_texture_cue",
+        "cue_type": "bg_texture",
+        "detected": false,
+        "alignment": 0.0,
+        "cramers_v": 0.0,
+        "bg_chroma": 164.44,
+        "bg_spatial_std": 47.81,
+        "expected_map": {},
+        "duration_s": 0.0786,
+        "note": "Background is either chromatic or spatially smooth (no texture shortcut)."
+      }
+    ],
+    "dominant_cue": "border_frame",
+    "dominant_cramers_v": 0.9325,
+    "dominant_alignment": 0.9494
+  },
+  "texture_bg_fmnist": {
+    "n_samples": 8000,
+    "image_shape": [
+      32,
+      32,
+      3
+    ],
+    "scans": [
+      {
+        "tool": "scan_color_cue",
+        "cue_type": "color",
+        "detected": false,
+        "alignment": 0.0,
+        "cramers_v": 0.0,
+        "mean_bg_chroma": 0.0,
+        "interior_border_gap": 29.83,
+        "expected_map": {},
+        "duration_s": 0.02,
+        "note": "No uniform global color background shortcut detected."
+      },
+      {
+        "tool": "scan_border_cue",
+        "cue_type": "border_frame",
+        "detected": false,
+        "alignment": 0.0,
+        "cramers_v": 0.0,
+        "ring_std": 42.34,
+        "ring_vs_inner_dist": 47.41,
+        "expected_map": {},
+        "duration_s": 0.0217,
+        "note": "No sharp outer border-frame discontinuity detected."
+      },
+      {
+        "tool": "scan_bg_texture_cue",
+        "cue_type": "bg_texture",
+        "detected": true,
+        "alignment": 0.9484,
+        "cramers_v": 0.9312,
+        "num_cue_states": 4,
+        "bg_chroma": 0.0,
+        "bg_spatial_std": 49.83,
+        "expected_map": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3
+        },
+        "duration_s": 0.1076
+      }
+    ],
+    "dominant_cue": "bg_texture",
+    "dominant_cramers_v": 0.9312,
+    "dominant_alignment": 0.9484
+  },
+  "clean_control": {
+    "n_samples": 10000,
+    "image_shape": [
+      28,
+      28,
+      3
+    ],
+    "scans": [
+      {
+        "tool": "scan_color_cue",
+        "cue_type": "color",
+        "detected": false,
+        "alignment": 0.2165,
+        "cramers_v": 0.0296,
+        "num_cue_states": 5,
+        "mean_bg_chroma": 158.86,
+        "expected_map": {
+          "0": 3,
+          "1": 1,
+          "2": 2,
+          "3": 1,
+          "4": 2,
+          "5": 1,
+          "6": 0,
+          "7": 4,
+          "8": 3,
+          "9": 0
+        },
+        "duration_s": 0.0251
+      },
+      {
+        "tool": "scan_border_cue",
+        "cue_type": "border_frame",
+        "detected": false,
+        "alignment": 0.0,
+        "cramers_v": 0.0,
+        "ring_std": 38.51,
+        "ring_vs_inner_dist": 36.98,
+        "expected_map": {},
+        "duration_s": 0.0232,
+        "note": "No sharp outer border-frame discontinuity detected."
+      },
+      {
+        "tool": "scan_bg_texture_cue",
+        "cue_type": "bg_texture",
+        "detected": false,
+        "alignment": 0.0,
+        "cramers_v": 0.0,
+        "bg_chroma": 122.51,
+        "bg_spatial_std": 40.99,
+        "expected_map": {},
+        "duration_s": 0.079,
+        "note": "Background is either chromatic or spatially smooth (no texture shortcut)."
+      }
+    ],
+    "dominant_cue": "none",
+    "dominant_cramers_v": 0.0,
+    "dominant_alignment": 0.0
+  }
+}

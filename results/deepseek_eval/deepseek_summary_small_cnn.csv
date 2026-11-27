@@ -1,0 +1,4 @@
+method,n_runs,cue_acc_pct,clean_early_stop_pct,exec_success_pct,audit_pass_pct,conflict_fg_psnr_db,conflict_shortcut_drop_pp,conflict_normal_drop_pp,conflict_selectivity_pp,mean_turns,mean_tokens,mean_wall_s
+ood_harness_full,20,100.0,100.0,100.0,100.0,99.0,43.33,-0.39,43.72,3.5,8766.6,10.69
+harness_no_audit,20,100.0,100.0,100.0,100.0,99.0,43.33,-0.39,43.72,3.5,7207.2,9.81
+deepseek_freecode,15,,,93.33,6.67,18.2,55.46,38.09,17.37,1.0,1579.5,6.92

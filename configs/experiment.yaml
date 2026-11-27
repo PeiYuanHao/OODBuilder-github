@@ -1,0 +1,96 @@
+# Single source of truth for OOD-Harness experiments (AIBDF 2026)
+
+project:
+  name: ood-harness
+  data_seed: 42
+  model_seeds: [0, 1, 2, 3, 4]
+
+paths:
+  data_dir: data
+  results_dir: results
+  figures_dir: figures
+
+benchmarks:
+  color_fmnist:
+    display_name: "Color-FMNIST"
+    cue_type: "color"
+    num_classes: 10
+    num_cue_states: 5
+    align_prob: 0.95
+    n_train: 10000
+    n_val: 2000
+    n_test_id: 2000
+    n_test_ood: 2000
+    image_size: 28
+    epochs: 12
+    batch_size: 128
+    lr: 0.001
+    weight_decay: 0.0001
+
+  frame_cifar100:
+    display_name: "Frame-CIFAR100"
+    cue_type: "border_frame"
+    # 4 semantically distinct CIFAR-100 fine classes (zero overlap with CIFAR-10):
+    # tulip (92), trout (91), maple_tree (47), bus (13)
+    # Using 4 superclasses (each 5 fine classes = 2500 train / 500 test per superclass):
+    # flowers, fish, trees, vehicles_1 -> 10000 train, 2000 test total
+    num_classes: 4
+    num_cue_states: 4
+    align_prob: 0.95
+    frame_width: 3
+    n_train: 8000
+    n_val: 2000
+    n_test_id: 1000
+    n_test_ood: 1000
+    image_size: 32
+    epochs: 20
+    batch_size: 128
+    lr: 0.001
+    weight_decay: 0.0001
+
+  texture_bg_fmnist:
+    display_name: "TextureBG-FMNIST"
+    cue_type: "bg_texture"
+    # 4 visually distinct Fashion-MNIST classes: T-shirt (0), Trouser (1), Sneaker (7), Bag (8)
+    selected_classes: [0, 1, 7, 8]
+    num_classes: 4
+    num_cue_states: 4
+    align_prob: 0.95
+    n_train: 8000
+    n_val: 2000
+    n_test_id: 2000
+    n_test_ood: 2000
+    image_size: 32
+    epochs: 15
+    batch_size: 128
+    lr: 0.001
+    weight_decay: 0.0001
+
+  clean_control:
+    display_name: "Clean-FMNIST (Control)"
+    cue_type: "none"
+    num_classes: 10
+    num_cue_states: 5
+    align_prob: 0.20
+    n_train: 10000
+    n_val: 2000
+    n_test_id: 2000
+    n_test_ood: 2000
+    image_size: 28
+
+audit_thresholds:
+  cue_detection_v_min: 0.35
+  cue_detection_align_min: 0.60
+  ood_random_v_max: 0.10
+  ood_conflict_align_max: 0.02
+  ood_conflict_v_tolerance: 0.06
+  min_foreground_psnr_db: 35.0
+  min_foreground_exact_ratio: 0.95
+
+deepseek_harness:
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+  temperature: 0.3
+  max_turns: 10
+  max_audit_retries: 2
+  trials_per_benchmark: 5

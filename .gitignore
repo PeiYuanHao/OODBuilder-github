@@ -1,0 +1,24 @@
+# Secrets and environment files
+.env
+*.key
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Large downloaded datasets and model checkpoints
+data/raw/
+data/processed/
+results/checkpoints/
+*.pt
+*.pth
+*.tar.gz
+
+# OS / IDE artifacts
+.DS_Store
+.vscode/
+.idea/
