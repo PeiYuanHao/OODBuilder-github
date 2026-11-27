@@ -1,5 +1,7 @@
 # OODBuilder: A Closed-Loop LLM Agent for Visual Dataset Safety Auditing
 
+[Quickstart](#quickstart-conda) · [Experiment results](#main-experimental-results-table-i--fig-2-in-paper) · [Citation](#citation) · [Report an issue](https://github.com/PeiYuanHao/OODBuilder-github/issues/new)
+
 Official code, benchmarks, and experiment logs for the paper:
 
 > **OODBuilder: A Closed-Loop LLM Agent for Visual Dataset Safety Auditing**  
@@ -118,6 +120,8 @@ Evaluated across 30 paired 5-seed `SmallCNN` checkpoints and 75 live DeepSeek AP
 - `tests/`: Unit tests for tools/auditor and mock integration tests for closed-loop Audit Gate retries (`7/7` passing).
 
 ## Citation
+
+Use the BibTeX entry below to cite the paper. To cite the software, use the repository’s **Cite this repository** menu or see [CITATION.cff](CITATION.cff).
 
 ```bibtex
 @inproceedings{hao2026oodbuilder,

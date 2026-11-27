@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use OODBuilder in your research, please cite this software."
+title: "OODBuilder: A Closed-Loop LLM Agent for Visual Dataset Safety Auditing"
+authors:
+  - given-names: Peiyuan
+    family-names: Hao
+  - given-names: Zhongguo
+    family-names: Yang
+  - given-names: Wenbo
+    family-names: Jiang
+repository-code: "https://github.com/PeiYuanHao/OODBuilder-github"
+license: MIT
+keywords:
+  - dataset auditing
+  - distribution shift
+  - shortcut learning
+  - large language models
