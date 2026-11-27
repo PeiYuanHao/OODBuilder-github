@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ood-harness"
 version = "0.1.0"
-description = "DeepSeek Harness: Tool-Augmented Agent for Label-Preserving OOD Construction and Shortcut Verification"
+description = "OODBuilder: A Closed-Loop LLM Agent for Visual Dataset Safety Auditing"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -26,6 +26,7 @@ dependencies = [
 dev = ["pytest>=8.0"]
 
 [project.scripts]
+oodbuilder = "ood_harness.cli:main"
 ood-harness = "ood_harness.cli:main"
 
 [tool.setuptools.packages.find]

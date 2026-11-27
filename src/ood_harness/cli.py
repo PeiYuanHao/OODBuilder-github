@@ -224,20 +224,23 @@ def cmd_run_audit_stress(cfg: dict[str, Any], arch: str, trials: int | None) -> 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="ood-harness", description="DeepSeek OOD-Harness Experiment CLI")
+    parser = argparse.ArgumentParser(
+        prog="oodbuilder",
+        description="OODBuilder: A Closed-Loop LLM Agent for Visual Dataset Safety Auditing",
+    )
     parser.add_argument("--config", type=str, default=None, help="Path to experiment YAML config")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("build-data", help="Build all 4 zero-overlap visual benchmarks")
+    sub.add_parser("build-data", help="Build all 4 visual benchmarks")
 
-    p_train = sub.add_parser("train-models", help="Train 5-seed paired Shortcut & Normal models")
+    p_train = sub.add_parser("train-models", help="Train 5-seed paired Shortcut & Clean Control models")
     p_train.add_argument("--arch", type=str, default="small_cnn", choices=["small_cnn", "resnet18"])
     p_train.add_argument("--force", action="store_true", help="Retrain even if checkpoints exist")
 
-    p_local = sub.add_parser("run-local-benchmarks", help="Run tool suite, audit gate, and Naive-Perturb baselines")
+    p_local = sub.add_parser("run-local-benchmarks", help="Run tool suite, Audit Gate, and Naive-Perturb baselines")
     p_local.add_argument("--arch", type=str, default="small_cnn", choices=["small_cnn", "resnet18"])
 
-    p_ds = sub.add_parser("run-deepseek-eval", help="Run live DeepSeek Harness vs. NoAudit vs. FreeCode")
+    p_ds = sub.add_parser("run-deepseek-eval", help="Run live OODBuilder Full vs. NoAudit vs. FreeCode")
     p_ds.add_argument("--arch", type=str, default="small_cnn", choices=["small_cnn", "resnet18"])
     p_ds.add_argument("--trials", type=int, default=None, help="Override trials per benchmark")
 
